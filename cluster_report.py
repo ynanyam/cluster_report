@@ -387,7 +387,7 @@ def summarize_gpu_jobs(jobs):
 
 def write_excel_report(summary, start_date, end_date, output_path):
     with xlsxwriter.Workbook(output_path) as workbook:
-        sheet = workbook.add_worksheet(cluster + " - Cluster Report")
+        sheet = workbook.add_worksheet("Cluster Report")
 
         project_storage = summary["project_storage"]
         storage_unit = project_storage["Unit"]
@@ -504,7 +504,7 @@ def write_excel_report(summary, start_date, end_date, output_path):
             sheet.write(row, 2, quota if quota is not None else "N/A", decimal)
             row += 1
 
-        compute_sheet = workbook.add_worksheet(cluster + " - Compute Usage")
+        compute_sheet = workbook.add_worksheet("Compute Usage")
         compute_sheet.set_column("A:A", 50)
         compute_sheet.set_column("B:B", 24)
         compute_sheet.freeze_panes(1, 0)
@@ -524,7 +524,7 @@ def write_excel_report(summary, start_date, end_date, output_path):
         if accounts:
             compute_sheet.autofilter(0, 0, len(accounts), 1)
 
-        storage_sheet = workbook.add_worksheet(cluster + " - Project Storage")
+        storage_sheet = workbook.add_worksheet("Project Storage")
         storage_sheet.set_column("A:A", 50)
         storage_sheet.set_column("B:C", 22)
         storage_sheet.freeze_panes(1, 0)
