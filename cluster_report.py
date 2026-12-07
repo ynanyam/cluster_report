@@ -245,8 +245,8 @@ def collect_atlas_project_storage():
         projects.append(
             {
                 "Project": group,
-                "UsedTB": usage if usage == "<1" else int(usage),
-                "QuotaTB": quota if quota == "<1" else int(quota),
+                "UsedTB": usage if usage == "<1" else int(usage) / 1000,
+                "QuotaTB": quota if quota == "<1" else int(quota) / 1000,
                 "UsedPercent": int(percent),
             }
         )
@@ -299,13 +299,13 @@ def summarize_project_storage(projects, *, cluster):
     storage = []
 
     if cluster == "atlas":
-        unit = "GB"
+        unit = "TB"
         for project in projects:
             storage.append(
                 {
                     "Project": project["Project"],
-                    "Used": project["UsedGB"],
-                    "Quota": project["QuotaGB"],
+                    "Used": project["UsedTB"],
+                    "Quota": project["QuotaTB"],
                 }
             )
     elif cluster == "ceres":
