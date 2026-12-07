@@ -245,8 +245,8 @@ def collect_atlas_project_storage():
         projects.append(
             {
                 "Project": group,
-                "UsedTB": usage if usage == "<1" else int(usage),
-                "QuotaTB": quota if quota == "<1" else int(quota),
+                "UsedGB": usage if usage == "<1" else int(usage),
+                "QuotaGB": quota if quota == "<1" else int(quota),
                 "UsedPercent": int(percent),
             }
         )
